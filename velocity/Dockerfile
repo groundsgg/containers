@@ -23,6 +23,7 @@ FROM eclipse-temurin:25-jre-alpine
 ARG VCS_REVISION
 ARG BUILD_DATE
 ARG IMAGE_VERSION
+# plugin-agones 3.5.0 numbers visible lobbies from 1 within each region.
 # plugin-agones 3.3.0 can drain wait-only (GROUNDS_DRAIN_TRANSFERS=false, the
 # Bedrock proxy) and moves a player on once their round ends after the
 # deadline, so a proxy empties as rounds end and never cuts one short.
@@ -66,7 +67,7 @@ ARG IMAGE_VERSION
 # system resting on.
 # Verified transfer admission needs the source-side retry/deduplication behavior:
 # a shared handoff budget refusal stays queued until the drain deadline.
-ARG PLUGINS="plugin-agones:plugin-agones-velocity:3.3.1"
+ARG PLUGINS="plugin-agones:plugin-agones-velocity:3.5.0"
 ARG GROUNDS_RUNTIME_PLUGIN_VERSION="0.3.0"
 # grounds-platform velocity build: proxy-side whitelist gate, MOTD, and
 # platform command execution. Gated on the arg so it can be disabled.

@@ -155,13 +155,13 @@ enabled = false
         for s in self.sockets:
             s.close()
 
-    def connect(self, transfer=True, start=True, port=None):
+    def connect(self, transfer=True, start=True, port=None, protocol=769):
         s = socket.socket()
         s.settimeout(5)
         s.bind((self.ip, 0))
         s.connect(('127.0.0.1', port or self.port))
         self.sockets.append(s)
-        s.sendall(frame(b'\0' + vi(769) + string(b'probe.invalid') + struct.pack('>H', self.port)
+        s.sendall(frame(b'\0' + vi(protocol) + string(b'probe.invalid') + struct.pack('>H', self.port)
                         + vi(3 if transfer else 2)))
         if start:
             s.sendall(frame(b'\0' + string(b'AdmissionProbe') + self.profile.bytes))
@@ -187,6 +187,16 @@ enabled = false
         self.assertEqual(body['playerId'], str(self.profile))
         self.assertEqual(body['destinationProxyId'], 'wire-target')
         self.assertEqual(uuid.UUID(body['connectionId']).version, 4)
+
+    def test_minecraft_26_4_login_reaches_authentication(self):
+        s = self.connect(transfer=False, protocol=778)
+        self.assertEqual(packet(s)[0], 1)
+        self.assertEqual(Authority.requests, [])
+
+    def test_minecraft_26_4_1_login_reaches_authentication(self):
+        s = self.connect(transfer=False, protocol=779)
+        self.assertEqual(packet(s)[0], 1)
+        self.assertEqual(Authority.requests, [])
 
     def test_normal_logins_keep_the_existing_ip_limit(self):
         self.connect(transfer=False, start=False)
@@ -246,7 +256,7 @@ enabled = false
                         if process.poll() is not None or time.monotonic() > deadline:
                             raise RuntimeError((work / 'proxy.log').read_text()[-2000:])
                         time.sleep(.1)
-                    a, b = self.connect(), self.connect(port=port)
+                    a, b = self.connect(protocol=778), self.connect(port=port, protocol=778)
                     self.cookie(a)
                     self.cookie(b)
                     self.assertEqual(sorted([packet(a)[0], packet(b)[0]]), [0, 1])

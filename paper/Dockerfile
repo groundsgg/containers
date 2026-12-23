@@ -37,8 +37,9 @@ WORKDIR /app
 
 COPY --chmod=755 scripts/download-plugins.sh /app/download-plugins.sh
 
+# No xtrace (-x) here: it prints the token, and the BuildKit log keeps it unmasked.
 RUN --mount=type=secret,id=github_token \
-    set -eux; \
+    set -eu; \
     apk add --no-cache curl jq netcat-openbsd; \
     [ -n "$PAPER_VERSION" ] || { echo "Paper version must be set" >&2; exit 1; }; \
     [ -n "$PAPER_BUILD" ] || { echo "Paper build must be set" >&2; exit 1; }; \

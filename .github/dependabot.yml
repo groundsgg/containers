@@ -39,6 +39,38 @@ updates:
     commit-message:
       prefix: "fix"
 
+  - package-ecosystem: "docker"
+    directory: "/paper-gamemode"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix"
+
+  - package-ecosystem: "docker"
+    directory: "/geyser"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix"
+
+  - package-ecosystem: "docker"
+    directory: "/plugin-floodgate"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix"
+
+  - package-ecosystem: "docker"
+    directory: "/buildserver"
+    schedule:
+      interval: "daily"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "fix"
+
   # Monitor GitHub Actions
   - package-ecosystem: "github-actions"
     directory: "/"

@@ -5,7 +5,7 @@
 
 ARG BUILD_SYSTEM_IMAGE=ghcr.io/groundsgg/buildsystem:sha-5c2cac7@sha256:d78d981f4b8e356fb73cd195175bd1cb2467227c64e262f18e608e95bbe0ba24
 
-FROM alpine:3.24 AS plugins
+FROM alpine:3.25 AS plugins
 RUN apk add --no-cache curl jq
 
 # Update Paper independently of the BuildSystem image's inherited server JAR.

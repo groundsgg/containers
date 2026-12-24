@@ -64,6 +64,9 @@ jobs:
     name: 🐳 Build ${{ matrix.container }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    env:
+      # The build record keeps the BuildKit log unmasked; it would be a public artifact.
+      DOCKER_BUILD_RECORD_UPLOAD: false
     strategy:
       fail-fast: false
       matrix:

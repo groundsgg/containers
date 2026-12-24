@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.6](https://github.com/groundsgg/containers/compare/buildserver@v0.10.5...buildserver@v0.10.6) (2026-12-24)
+
+
+### Bug Fixes
+
+* **buildserver:** bump alpine from 3.24 to 3.25 ([#371](https://github.com/groundsgg/containers/issues/371)) ([8113371](https://github.com/groundsgg/containers/commit/81133719c12a3149245c28ce10e599dac061eff1))
+
 ## [0.10.5](https://github.com/groundsgg/containers/compare/buildserver@v0.10.4...buildserver@v0.10.5) (2026-10-31)
 
 

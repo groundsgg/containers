@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/groundsgg/containers/compare/plugin-floodgate@v0.2.0...plugin-floodgate@v0.2.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **plugin-floodgate:** bump alpine from 3.24 to 3.25 ([#373](https://github.com/groundsgg/containers/issues/373)) ([37d9f08](https://github.com/groundsgg/containers/commit/37d9f085fe7f93ce3c5ffb09046760510365b88f))
+
 ## [0.2.0](https://github.com/groundsgg/containers/compare/plugin-floodgate@v0.1.0...plugin-floodgate@v0.2.0) (2026-10-05)
 
 

@@ -6,7 +6,7 @@
 #     package-lock.json next to this file, which also moves nan 2.18 -> 2.30
 #   - lwip 1.3.1 patched for current V8, zlib and GCC, via patches/lwip-node24.patch
 # Both stages name the image literally, so Dependabot can bump them.
-FROM node:24.24.0-trixie-slim AS build
+FROM node:26.15.1-trixie-slim AS build
 
 ARG CRAFATAR_REPOSITORY=https://github.com/crafatar/crafatar.git
 # Full SHA: fetching by commit is self-verifying, unlike a tag or a branch.
@@ -39,7 +39,7 @@ RUN set -eux; \
     npm_config_build_from_source=true npm rebuild --no-audit --no-fund; \
     npm cache clean --force
 
-FROM node:24.24.0-trixie-slim
+FROM node:26.15.1-trixie-slim
 
 ARG VCS_REVISION
 ARG BUILD_DATE

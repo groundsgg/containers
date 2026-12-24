@@ -1,4 +1,4 @@
-FROM alpine:3.24 AS downloader
+FROM alpine:3.25 AS downloader
 
 # Floodgate is what lets a single online-mode Velocity accept Bedrock players.
 # Geyser authenticates them against Xbox Live and signs the player data with a
@@ -22,7 +22,7 @@ RUN set -eux; \
     head -c 4 /tmp/plugin.jar | grep -q '^PK' || { echo "Downloaded Floodgate jar is not a valid JAR (version=${FLOODGATE_VERSION}, build=${FLOODGATE_BUILD})" >&2; exit 1; }; \
     echo "${FLOODGATE_SHA256}  /tmp/plugin.jar" | sha256sum -c -
 
-FROM alpine:3.24
+FROM alpine:3.25
 
 ARG VCS_REVISION
 ARG BUILD_DATE

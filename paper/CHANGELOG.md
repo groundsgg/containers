@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.3](https://github.com/groundsgg/containers/compare/paper@v1.4.2...paper@v1.4.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ci:** keep the package token out of build logs ([#368](https://github.com/groundsgg/containers/issues/368)) ([867acf6](https://github.com/groundsgg/containers/commit/867acf603dcd803c14b3b4b142c2862e4af56dd7))
+* **paper:** allow Bedrock chat behind authenticated proxies ([#345](https://github.com/groundsgg/containers/issues/345)) ([a63e704](https://github.com/groundsgg/containers/commit/a63e70403e907719d4babfb5c5c3f6f091af050c))
+
 ## [1.4.2](https://github.com/groundsgg/containers/compare/paper@v1.4.1...paper@v1.4.2) (2026-08-23)
 
 

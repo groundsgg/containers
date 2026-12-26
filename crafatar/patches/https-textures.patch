@@ -1,0 +1,16 @@
+diff --git a/lib/networking.js b/lib/networking.js
+index 916d19d..0e03073 100644
+--- a/lib/networking.js
++++ b/lib/networking.js
+@@ -138,6 +138,11 @@ exp.get_uuid_info = function(profile, type, callback) {
+   });
+ 
+   var url = Object.get(profile, "textures." + type + ".url");
++  // The profile names the texture with an http:// address. The texture server
++  // serves the same path over TLS, which save_texture already uses.
++  if (url) {
++    url = url.replace(/^http:\/\//, "https://");
++  }
+   var slim;
+   if (type === "SKIN") {
+     slim = Object.get(profile, "textures.SKIN.metadata.model") === "slim";

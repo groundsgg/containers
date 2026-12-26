@@ -5,6 +5,8 @@
 #   - canvas 2.11.2 -> 3.2.3 (N-API), via patches/canvas-3.patch and the
 #     package-lock.json next to this file, which also moves nan 2.18 -> 2.30
 #   - lwip 1.3.1 patched for current V8, zlib and GCC, via patches/lwip-node24.patch
+# One patch changes Crafatar's own code: patches/https-textures.patch downloads
+# skins and capes over TLS instead of the http:// address the profile names.
 # Both stages name the image literally, so Dependabot can bump them.
 FROM node:24.24.0-trixie-slim AS build
 
@@ -33,6 +35,7 @@ RUN set -eux; \
     git checkout -q FETCH_HEAD; \
     [ "$(git rev-parse HEAD)" = "$CRAFATAR_COMMIT" ]; \
     git apply /src/patches/canvas-3.patch; \
+    git apply /src/patches/https-textures.patch; \
     cp /src/package-lock.json package-lock.json; \
     npm ci --omit=dev --ignore-scripts --no-audit --no-fund; \
     patch -p1 -d node_modules/@randy.tarampi/lwip < /src/patches/lwip-node24.patch; \
@@ -74,6 +77,13 @@ COPY --from=build /src/crafatar/lib/ lib/
 # canvas' size setters do not reach the native object (the canvas 2 + Node 24
 # failure: renders came out 0x0).
 RUN node -e 'const c = require("canvas").createCanvas(); c.width = 2; c.height = 2; c.getContext("2d").getImageData(0, 0, 2, 2); require("@randy.tarampi/lwip")'
+
+# Fails the build if a texture address taken from a profile would still be
+# downloaded without TLS (patches/https-textures.patch).
+RUN node -e 'const profile = { properties: [{ name: "textures", value: Buffer.from(JSON.stringify({ textures: { SKIN: { url: "http://textures.minecraft.net/texture/ab12" } } })).toString("base64") }] }; \
+    const urls = []; \
+    for (const type of ["SKIN", "CAPE"]) require("./lib/networking").get_uuid_info(profile, type, (err, url) => urls.push(url)); \
+    require("node:assert").deepStrictEqual(urls, ["https://textures.minecraft.net/texture/ab12", null])'
 
 # Crafatar writes its image cache below ./images but never creates the
 # directories itself; a volume mounted over them has to provide them too.

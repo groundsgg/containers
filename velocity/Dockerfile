@@ -1,9 +1,9 @@
 FROM eclipse-temurin:25-jdk-alpine AS privacy-builder
 
-# Minecraft 26.3 (protocol 777) needs Velocity 4; it also accepts 26.2 clients.
-ARG VELOCITY_VERSION=4.2.0
-ARG VELOCITY_BUILD=30
-ARG VELOCITY_SHA256=35a5596a5468a035d8a32c8de5ebb0dc6b8d8f0cc3ff5169d514aca762af8aa8
+# Stable Velocity for Minecraft 26.4 (778) and 26.4.1 (779), retaining 26.3 (777).
+ARG VELOCITY_VERSION=4.4.1
+ARG VELOCITY_BUILD=1
+ARG VELOCITY_SHA256=b42e65870c967e066c4ec464fcebfa115658facb676e0cce6077116b094e0b78
 ARG VELOCITY_DOWNLOAD_USER_AGENT="grounds-containers/1.0 (https://github.com/groundsgg/containers)"
 COPY scripts/player-access-privacy /privacy
 COPY scripts/transfer-admission /transfer-admission
@@ -23,6 +23,7 @@ FROM eclipse-temurin:25-jre-alpine
 ARG VCS_REVISION
 ARG BUILD_DATE
 ARG IMAGE_VERSION
+# plugin-agones 3.5.0 numbers visible lobbies from 1 within each region.
 # plugin-agones 3.3.0 can drain wait-only (GROUNDS_DRAIN_TRANSFERS=false, the
 # Bedrock proxy) and moves a player on once their round ends after the
 # deadline, so a proxy empties as rounds end and never cuts one short.
@@ -66,7 +67,7 @@ ARG IMAGE_VERSION
 # system resting on.
 # Verified transfer admission needs the source-side retry/deduplication behavior:
 # a shared handoff budget refusal stays queued until the drain deadline.
-ARG PLUGINS="plugin-agones:plugin-agones-velocity:3.3.1"
+ARG PLUGINS="plugin-agones:plugin-agones-velocity:3.5.0"
 ARG GROUNDS_RUNTIME_PLUGIN_VERSION="0.3.0"
 # grounds-platform velocity build: proxy-side whitelist gate, MOTD, and
 # platform command execution. Gated on the arg so it can be disabled.
